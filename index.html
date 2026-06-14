@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Padrões — Hipnoterapia Online</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #16141C;
+    --bg-soft: #1E1B26;
+    --surface: #262230;
+    --surface-2: #2E2A3A;
+    --text: #F4EFEA;
+    --text-muted: #A39AAE;
+    --border: rgba(244,239,234,0.10);
+    --copper: #E2A35C;
+    --rose: #C97B6E;
+    --sage: #8AA08A;
+    --max: 640px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container{ max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  .site-header{ padding: 32px 28px 0; max-width: var(--max); margin: 0 auto; }
+  .wordmark{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .wordmark-sub{
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero{ position: relative; padding: 56px 0 64px; overflow: hidden; }
+  .hero-spiral{
+    position: absolute; top: -60px; right: -120px;
+    width: 360px; height: 360px; opacity: 0.5; pointer-events: none;
+  }
+  .hero-spiral svg{ width:100%; height:100%; }
+  .hero-spiral path{ fill: none; stroke: var(--copper); stroke-width: 1.2; stroke-linecap: round; }
+  .hero-spiral circle.dot{ fill: var(--rose); }
+  .hero-content{ position: relative; z-index: 1; }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    max-width: 11ch;
+  }
+  h1 .accent{
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(100deg, var(--copper), var(--rose));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tags{ display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 24px; }
+  .tag{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em;
+  }
+  .tag::before{ content: ''; width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .tag-rose{ background: rgba(201,123,110,0.12); color: var(--rose); }
+  .tag-rose::before{ background: var(--rose); }
+  .tag-sage{ background: rgba(138,160,138,0.12); color: var(--sage); }
+  .tag-sage::before{ background: var(--sage); }
+  .tag-copper{ background: rgba(226,163,92,0.12); color: var(--copper); }
+  .tag-copper::before{ background: var(--copper); }
+
+  .lede{ color: var(--text-muted); font-size: 1.02rem; max-width: 38ch; margin-bottom: 24px; }
+
+  /* Disclaimer banner */
+  .disclaimer-banner{
+    border-left: 3px solid var(--rose);
+    background: rgba(201,123,110,0.07);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    max-width: 44ch;
+    margin-bottom: 28px;
+  }
+  .disclaimer-banner strong{ color: var(--text); }
+
+  .btn-primary, .btn-secondary{
+    appearance: none; border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;
+    padding: 16px 28px; border-radius: 100px; width: 100%; max-width: 360px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    text-align: center; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-primary{
+    background: linear-gradient(100deg, var(--copper), var(--rose));
+    color: #1B1620;
+  }
+  .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px rgba(226,163,92,0.25); }
+  .btn-secondary{
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover{ border-color: var(--copper); }
+  .btn-primary:active, .btn-secondary:active{ transform: translateY(0); }
+  .btn-primary:focus-visible, .btn-secondary:focus-visible{ outline: 2px solid var(--copper); outline-offset: 3px; }
+
+  .microcopy{ margin-top: 14px; font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.04em; }
+
+  .divider{ height: 1px; background: var(--border); }
+
+  /* Generic section heading bits */
+  .eyebrow{
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 10px;
+  }
+  section h2{
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.3; margin-bottom: 22px; max-width: 22ch;
+  }
+
+  /* Preview of patterns */
+  .preview{ padding: 56px 0 48px; }
+  .preview-grid{ display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .preview-card{
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .preview-card h3{
+    font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.02rem; margin-bottom: 6px;
+  }
+  .preview-card p{ color: var(--text-muted); font-size: 0.88rem; }
+
+  /* Intake form */
+  .intake{ padding: 8px 0 64px; }
+  .intake > p.lede{ margin-bottom: 28px; }
+  #intakeForm, #leadForm{ display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+  #intakeForm input, #leadForm input{
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    font-family: 'Inter', sans-serif; font-size: 0.95rem; padding: 14px 16px; border-radius: 10px;
+  }
+  #intakeForm input::placeholder, #leadForm input::placeholder{ color: var(--text-muted); }
+  #intakeForm input:focus-visible, #leadForm input:focus-visible{ outline: 2px solid var(--copper); outline-offset: 2px; }
+  #intakeForm .btn-primary{ margin-top: 6px; }
+  .form-error{ color: var(--rose); font-size: 0.85rem; display: none; }
+  .form-error.visible{ display: block; }
+
+  /* Quiz */
+  .quiz{ padding: 8px 0 72px; }
+  .progress{ height: 4px; background: var(--surface); border-radius: 100px; overflow: hidden; margin-bottom: 36px; }
+  .progress-bar{ height: 100%; width: 0%; background: linear-gradient(100deg, var(--copper), var(--rose)); transition: width 0.4s ease; }
+  .question-eyebrow{ font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .question-text{ font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(1.3rem, 5vw, 1.6rem); line-height: 1.35; margin-bottom: 28px; }
+  .options{ display: flex; flex-direction: column; gap: 10px; }
+  .option{
+    text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    font-family: 'Inter', sans-serif; font-size: 0.96rem; padding: 16px 18px; border-radius: 14px; cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .option:hover{ border-color: var(--copper); background: var(--surface-2); }
+  .option:focus-visible{ outline: 2px solid var(--copper); outline-offset: 2px; }
+  .option.selected{ border-color: var(--rose); background: var(--surface-2); }
+  .quiz-fade{ animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn{ from{ opacity: 0; transform: translateY(6px); } to{ opacity: 1; transform: translateY(0); } }
+
+  /* Result */
+  .result{ padding: 8px 0 72px; }
+  .result-name{ color: var(--text-muted); font-size: 0.95rem; margin-bottom: 4px; }
+  .result h2{ margin-bottom: 22px; }
+  .result-body p{ color: var(--text-muted); margin-bottom: 16px; max-width: 42ch; }
+  .result-ctas{ display: flex; flex-direction: column; gap: 12px; margin-top: 32px; max-width: 360px; }
+  .result-disclaimer{
+    margin-top: 28px; font-size: 0.8rem; color: var(--text-muted); max-width: 46ch;
+  }
+
+  /* Footer */
+  footer{ padding: 40px 0 48px; border-top: 1px solid var(--border); }
+  .disclaimer{ color: var(--text-muted); font-size: 0.78rem; max-width: 50ch; margin-bottom: 14px; }
+  .credit{ font-family: 'Fraunces', serif; font-size: 0.85rem; letter-spacing: 0.04em; color: var(--text-muted); }
+
+  /* Admin */
+  .admin-table{ width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 24px; }
+  .admin-table th, .admin-table td{ text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); word-break: break-word; }
+  .admin-table th{ color: var(--text-muted); font-weight: 500; }
+
+  [hidden]{ display: none !important; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .quiz-fade{ animation: none; }
+    .hero-spiral .dot{ animation: none !important; }
+    .hero-spiral path{ stroke-dashoffset: 0 !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wordmark">SIZILIO
+      <span class="wordmark-sub">Hipnoterapia Online</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container" id="hero">
+      <div class="hero-spiral" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <path id="spiralPath"></path>
+          <circle class="dot" r="4" id="spiralDot"></circle>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <h1>Você sente que vive <span class="accent">a mesma história</span>, só com personagens diferentes?</h1>
+
+        <div class="tags">
+          <span class="tag tag-rose">Relacionamentos</span>
+          <span class="tag tag-sage">Carreira</span>
+          <span class="tag tag-copper">Autoestima</span>
+        </div>
+
+        <p class="lede">Alguns padrões se repetem até serem reconhecidos. Em poucos minutos, descubra qual padrão de autossabotagem pode estar mais presente na sua vida agora — e o que ele pode estar revelando.</p>
+
+        <div class="disclaimer-banner">
+          <strong>Importante:</strong> este conteúdo é ilustrativo e tem fins reflexivos / de autoconhecimento. Não é um diagnóstico clínico nem substitui avaliação profissional de saúde.
+        </div>
+
+        <button class="btn-primary" id="startBtn">Iniciar meu diagnóstico</button>
+        <p class="microcopy">Gratuito · 6 perguntas · 2 minutos</p>
+      </div>
+    </section>
+
+    <div class="divider container"></div>
+
+    <!-- PREVIEW OF POSSIBLE RESULTS -->
+    <section class="container preview" id="preview">
+      <p class="eyebrow">Antes de começar</p>
+      <h2>Veja alguns dos padrões que podem aparecer no seu resultado</h2>
+      <div class="preview-grid" id="previewGrid"></div>
+      <button class="btn-primary" id="toIntakeBtn">Continuar</button>
+    </section>
+
+    <div class="divider container"></div>
+
+    <!-- INTAKE FORM -->
+    <section class="container intake" id="intake" hidden>
+      <p class="eyebrow">Para personalizar seu resultado</p>
+      <h2>Antes de começar, conte um pouco sobre você</h2>
+      <p class="lede">Esses dados ficam só entre você e Bruno — usados para enviar seu resultado e, se você quiser, continuar a conversa.</p>
+      <form id="intakeForm">
+        <input type="text" id="intakeName" placeholder="Seu nome" required autocomplete="name">
+        <input type="email" id="intakeEmail" placeholder="Seu e-mail" required autocomplete="email">
+        <input type="tel" id="intakeWhatsapp" placeholder="Seu WhatsApp (opcional)" autocomplete="tel">
+        <p class="form-error" id="intakeError">Preencha nome e e-mail para continuar.</p>
+        <button type="submit" class="btn-primary">Começar o diagnóstico</button>
+      </form>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="container quiz" id="quiz" hidden>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div id="questionWrap"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="container result" id="result" hidden>
+      <p class="eyebrow">Seu resultado</p>
+      <p class="result-name" id="resultName"></p>
+      <h2 id="resultTitle"></h2>
+      <div class="result-body" id="resultBody"></div>
+
+      <div class="result-ctas">
+        <a class="btn-primary" id="whatsappCta" target="_blank" rel="noopener">Falar direto comigo no WhatsApp</a>
+        <a class="btn-secondary" id="emailCta">Enviar meu resultado por e-mail</a>
+      </div>
+
+      <p class="result-disclaimer">Lembrete: este resultado tem fins ilustrativos e reflexivos. Ele não constitui um diagnóstico clínico nem substitui avaliação profissional de saúde.</p>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="container admin" id="admin" hidden>
+      <h2>Contatos recebidos</h2>
+      <p style="color:var(--text-muted); font-size:0.85rem;">Visível apenas com ?admin na URL.</p>
+      <div id="adminContent"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="disclaimer">Este diagnóstico tem caráter ilustrativo, reflexivo e de autoconhecimento. Não é um diagnóstico clínico e não substitui avaliação, diagnóstico ou acompanhamento de saúde realizado por profissionais habilitados.</p>
+    <p class="credit">Bruno A. Sizilio — Hipnoterapia Online</p>
+  </footer>
+
+<script>
+  // ---------- Spiral signature ----------
+  (function(){
+    const path = document.getElementById('spiralPath');
+    const dot = document.getElementById('spiralDot');
+    const turns = 3, points = 140, maxR = 180, cx = 200, cy = 200;
+    let d = '';
+    for(let i=0;i<=points;i++){
+      const t = i/points;
+      const theta = turns * 2 * Math.PI * t;
+      const r = maxR * t;
+      const x = cx + r * Math.cos(theta);
+      const y = cy + r * Math.sin(theta);
+      d += (i===0?'M':'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+    }
+    d = d.trim();
+    path.setAttribute('d', d);
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(!reduceMotion){
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.style.transition = 'stroke-dashoffset 1.8s ease';
+      requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ path.style.strokeDashoffset = 0; }); });
+
+      dot.style.offsetPath = `path('${d}')`;
+      dot.style.animation = 'spiralDot 10s linear infinite';
+      const styleEl = document.createElement('style');
+      styleEl.textContent = '@keyframes spiralDot{ from{ offset-distance: 0%; } to{ offset-distance: 100%; } }';
+      document.head.appendChild(styleEl);
+    }
+  })();
+
+  // ---------- Profiles ----------
+  const profiles = {
+    controle: {
+      title: "O padrão do controle perfeito",
+      teaser: "Quando o padrão alto que você cria para si mesmo(a) trava, em vez de impulsionar.",
+      paragraphs: [
+        "Você tende a colocar metas tão altas para si mesmo(a) que, em vez de impulsionar, elas acabam travando o próximo passo. Projetos, decisões e até conversas importantes ficam 'quase prontos' — mas raramente avançam.",
+        "Esse padrão costuma funcionar como uma forma de proteção: evitar o risco de errar ou de ser julgado(a). A hipnoterapia trabalha com esses automatismos da mente, ajudando a explorar novas formas de lidar com expectativa, controle e segurança interna."
+      ]
+    },
+    adiamento: {
+      title: "O padrão do adiamento protetor",
+      teaser: "Quando adiar se torna a forma da mente evitar algo desconfortável.",
+      paragraphs: [
+        "Adiar pode parecer falta de organização, mas muitas vezes é a mente evitando algo desconfortável — uma conversa, uma decisão, uma mudança. O resultado é viver sempre 'quase começando', enquanto a cobrança interna aumenta.",
+        "Esse padrão tende a se repetir porque, em algum nível, adiar trouxe alívio no passado. A hipnoterapia pode ajudar a investigar o que está por trás desse adiamento, abrindo espaço para agir com mais leveza."
+      ]
+    },
+    ciclo: {
+      title: "O padrão do ciclo que se repete",
+      teaser: "Quando situações parecidas continuam aparecendo, com roupagens diferentes.",
+      paragraphs: [
+        "Situações, conflitos ou tipos de relação parecidos continuam aparecendo — mesmo em contextos diferentes, com pessoas diferentes. É como assistir ao mesmo filme com o elenco trocado.",
+        "Esses ciclos costumam estar ligados a crenças e respostas automáticas construídas ao longo da vida. A hipnoterapia pode ajudar a acessar e trabalhar esses padrões na origem, abrindo espaço para novas formas de reagir."
+      ]
+    },
+    critica: {
+      title: "O padrão da voz crítica",
+      teaser: "Quando a voz interna cobra mais do que qualquer pessoa ao redor.",
+      paragraphs: [
+        "Existe uma voz interna que avalia, compara e cobra — muitas vezes mais do que qualquer pessoa ao seu redor faria. Ela pode aparecer como autocrítica constante, sensação de não ser suficiente ou necessidade de provar seu valor.",
+        "Essa voz geralmente se formou como uma tentativa, ainda que dolorosa, de proteção ou motivação. A hipnoterapia pode ajudar a entender de onde ela vem e a construir uma relação mais gentil com você mesmo(a)."
+      ]
+    },
+    aprovacao: {
+      title: "O padrão da aprovação constante",
+      teaser: "Quando dizer 'não' parece mais difícil do que se adaptar.",
+      paragraphs: [
+        "Você tende a moldar respostas, decisões e até opiniões a partir do que imagina que os outros esperam de você. Discordar, dizer 'não' ou decepcionar alguém pode gerar um desconforto difícil de explicar.",
+        "Esse padrão geralmente está ligado ao medo de desaprovação ou de afastar pessoas importantes. A hipnoterapia pode ajudar a explorar a origem dessa necessidade de validação e construir mais segurança na própria voz."
+      ]
+    },
+    sobrecarga: {
+      title: "O padrão da sobrecarga invisível",
+      teaser: "Quando fazer tudo sozinho(a) virou rotina — e cansaço.",
+      paragraphs: [
+        "Você costuma acumular tarefas e responsabilidades, muitas vezes porque parece mais rápido (ou menos desconfortável) fazer tudo sozinho(a) do que pedir ajuda ou dizer não. O cansaço vai se tornando parte do dia a dia, quase invisível até virar exaustão.",
+        "Esse padrão pode estar ligado a crenças sobre merecimento, controle ou medo de decepcionar. A hipnoterapia pode ajudar a investigar essas crenças e abrir espaço para limites mais saudáveis."
+      ]
+    }
+  };
+
+  const profileOrder = ["controle","adiamento","ciclo","critica","aprovacao","sobrecarga"];
+
+  // ---------- Render preview cards ----------
+  (function(){
+    const grid = document.getElementById('previewGrid');
+    grid.innerHTML = profileOrder.map(key => `
+      <div class="preview-card">
+        <h3>${profiles[key].title}</h3>
+        <p>${profiles[key].teaser}</p>
+      </div>
+    `).join('');
+  })();
+
+  // ---------- Quiz data ----------
+  const questions = [
+    {
+      text: "Quando você pensa em algo importante que quer mudar na sua vida, o que costuma acontecer?",
+      options: [
+        { text: "Eu planejo nos mínimos detalhes, mas travo antes de agir", profile: "controle" },
+        { text: "Eu adio, dizendo que vou começar 'na próxima semana'", profile: "adiamento" },
+        { text: "Eu começo, mas acabo voltando para a mesma situação de antes", profile: "ciclo" },
+        { text: "Eu já me convenço de que não vai dar certo, antes de tentar", profile: "critica" }
+      ]
+    },
+    {
+      text: "Nos seus relacionamentos (pessoais ou profissionais), você percebe que...",
+      options: [
+        { text: "Evito conversas difíceis até o problema virar uma bola de neve", profile: "adiamento" },
+        { text: "Atraio ou permaneço em situações parecidas, mesmo jurando que seria diferente", profile: "ciclo" },
+        { text: "Sinto que preciso provar meu valor o tempo todo", profile: "critica" },
+        { text: "Ajusto o que penso ou faço para não desapontar ninguém, mesmo discordando", profile: "aprovacao" }
+      ]
+    },
+    {
+      text: "Quando algo dá errado, sua primeira reação interna costuma ser...",
+      options: [
+        { text: "\"Lá vamos nós de novo...\"", profile: "ciclo" },
+        { text: "\"Eu sabia que algo ia dar errado comigo\"", profile: "critica" },
+        { text: "Pensar primeiro no que as outras pessoas vão achar disso", profile: "aprovacao" },
+        { text: "Assumir a culpa e já pensar em como vou resolver tudo sozinho(a)", profile: "sobrecarga" }
+      ]
+    },
+    {
+      text: "Sobre dinheiro e carreira, qual frase mais combina com você?",
+      options: [
+        { text: "Tenho dificuldade de pedir o que mereço ou cobrar pelo meu valor", profile: "critica" },
+        { text: "Aceito tarefas ou prazos que não concordava, para não desagradar", profile: "aprovacao" },
+        { text: "Acumulo responsabilidades porque 'é mais rápido eu mesmo(a) fazer'", profile: "sobrecarga" },
+        { text: "Só me sinto seguro(a) quando tenho controle total sobre tudo", profile: "controle" }
+      ]
+    },
+    {
+      text: "Na maioria das noites, como costuma ser sua relação com o sono?",
+      options: [
+        { text: "Penso em como fui percebido(a) pelas pessoas durante o dia", profile: "aprovacao" },
+        { text: "Faço uma lista mental de tudo que ainda preciso resolver", profile: "sobrecarga" },
+        { text: "A mente não para — fico revisando o que poderia ter feito melhor", profile: "controle" },
+        { text: "Durmo bem, mas adio o sono fazendo 'mais uma coisa' até tarde", profile: "adiamento" }
+      ]
+    },
+    {
+      text: "Se você pudesse resolver UMA coisa amanhã, qual seria?",
+      options: [
+        { text: "Conseguir dizer não sem me sentir culpado(a)", profile: "sobrecarga" },
+        { text: "Conseguir relaxar e confiar que 'bom o suficiente' é suficiente", profile: "controle" },
+        { text: "Conseguir agir sem precisar esperar o momento perfeito", profile: "adiamento" },
+        { text: "Parar de viver a mesma história se repetindo", profile: "ciclo" }
+      ]
+    }
+  ];
+
+  // ---------- Elements ----------
+  const startBtn = document.getElementById('startBtn');
+  const toIntakeBtn = document.getElementById('toIntakeBtn');
+  const intakeEl = document.getElementById('intake');
+  const intakeForm = document.getElementById('intakeForm');
+  const intakeError = document.getElementById('intakeError');
+  const quizEl = document.getElementById('quiz');
+  const resultEl = document.getElementById('result');
+  const questionWrap = document.getElementById('questionWrap');
+  const progressBar = document.getElementById('progressBar');
+
+  let currentQuestion = 0;
+  const scores = {};
+  profileOrder.forEach(k => scores[k] = 0);
+  const userData = { name: '', email: '', whatsapp: '' };
+
+  startBtn.addEventListener('click', () => {
+    document.getElementById('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  toIntakeBtn.addEventListener('click', () => {
+    intakeEl.hidden = false;
+    intakeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  intakeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('intakeName').value.trim();
+    const email = document.getElementById('intakeEmail').value.trim();
+    const whatsapp = document.getElementById('intakeWhatsapp').value.trim();
+
+    if(!name || !email){
+      intakeError.classList.add('visible');
+      return;
+    }
+    intakeError.classList.remove('visible');
+
+    userData.name = name;
+    userData.email = email;
+    userData.whatsapp = whatsapp;
+
+    intakeEl.hidden = true;
+    quizEl.hidden = false;
+    currentQuestion = 0;
+    profileOrder.forEach(k => scores[k] = 0);
+    renderQuestion();
+    quizEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function renderQuestion(){
+    const q = questions[currentQuestion];
+    progressBar.style.width = (currentQuestion / questions.length * 100) + '%';
+
+    const optionsHtml = q.options.map(opt => `
+      <button class="option" data-profile="${opt.profile}">${opt.text}</button>
+    `).join('');
+
+    questionWrap.innerHTML = `
+      <div class="quiz-fade">
+        <p class="question-eyebrow">Pergunta ${currentQuestion + 1} de ${questions.length}</p>
+        <p class="question-text">${q.text}</p>
+        <div class="options">${optionsHtml}</div>
+      </div>
+    `;
+
+    questionWrap.querySelectorAll('.option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.add('selected');
+        scores[btn.dataset.profile]++;
+        setTimeout(() => {
+          currentQuestion++;
+          if(currentQuestion < questions.length){
+            renderQuestion();
+          } else {
+            progressBar.style.width = '100%';
+            showResult();
+          }
+        }, 220);
+      });
+    });
+  }
+
+  async function showResult(){
+    let topProfile = profileOrder[0];
+    let topScore = -1;
+    profileOrder.forEach(key => {
+      if(scores[key] > topScore){
+        topScore = scores[key];
+        topProfile = key;
+      }
+    });
+
+    const profile = profiles[topProfile];
+
+    document.getElementById('resultName').textContent = userData.name ? `${userData.name}, o seu resultado é:` : 'O seu resultado é:';
+    document.getElementById('resultTitle').textContent = profile.title;
+    document.getElementById('resultBody').innerHTML = profile.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+    // WhatsApp CTA
+    const waMessage = `Olá, Bruno! Fiz o diagnóstico de padrões e meu resultado foi "${profile.title}". Meu nome é ${userData.name}. Gostaria de entender melhor o que isso pode significar.`;
+    document.getElementById('whatsappCta').href = `https://wa.me/8109044533734?text=${encodeURIComponent(waMessage)}`;
+
+    // Email CTA
+    const emailSubject = `Resultado do diagnóstico de padrões — ${userData.name}`;
+    const emailBody = `Nome: ${userData.name}\nE-mail: ${userData.email}\nWhatsApp: ${userData.whatsapp || 'não informado'}\n\nResultado: ${profile.title}\n\nGostaria de entender melhor o que esse resultado pode significar.`;
+    document.getElementById('emailCta').href = `mailto:terapiasemjulgamento@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+    quizEl.hidden = true;
+    resultEl.hidden = false;
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Save lead silently
+    try{
+      const entry = {
+        name: userData.name,
+        email: userData.email,
+        phone: userData.whatsapp,
+        profile: profile.title,
+        date: new Date().toISOString()
+      };
+      const key = 'lead:' + Date.now() + ':' + Math.random().toString(36).slice(2,7);
+      await window.storage.set(key, JSON.stringify(entry), true);
+    }catch(err){
+      console.error('Erro ao salvar contato:', err);
+    }
+  }
+
+  // ---------- Admin view ----------
+  if(new URLSearchParams(window.location.search).has('admin')){
+    document.getElementById('hero').hidden = true;
+    document.querySelectorAll('.divider').forEach(el => el.hidden = true);
+    document.getElementById('preview').hidden = true;
+    document.getElementById('admin').hidden = false;
+
+    (async () => {
+      const adminContent = document.getElementById('adminContent');
+      try{
+        const list = await window.storage.list('lead:', true);
+        if(!list || !list.keys || list.keys.length === 0){
+          adminContent.innerHTML = '<p style="color:var(--text-muted); margin-top:20px;">Nenhum contato recebido ainda.</p>';
+          return;
+        }
+        const entries = [];
+        for(const key of list.keys){
+          try{
+            const res = await window.storage.get(key, true);
+            if(res && res.value) entries.push(JSON.parse(res.value));
+          }catch(e){ /* skip missing key */ }
+        }
+        entries.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+        const rows = entries.map(en => `
+          <tr>
+            <td>${en.name}</td>
+            <td>${en.email}</td>
+            <td>${en.phone || '—'}</td>
+            <td>${en.profile}</td>
+            <td>${new Date(en.date).toLocaleString('pt-BR')}</td>
+          </tr>
+        `).join('');
+
+        adminContent.innerHTML = `
+          <table class="admin-table">
+            <thead><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Padrão</th><th>Data</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }catch(err){
+        adminContent.innerHTML = '<p style="color:var(--rose); margin-top:20px;">Não foi possível carregar os contatos.</p>';
+        console.error(err);
+      }
+    })();
+  }
+</script>
+</body>
+</html>
